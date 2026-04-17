@@ -1,0 +1,67 @@
+<script>
+
+const players = {
+  "monkeyrobbo": { winstreak: 5, eliminations: 1200, wins: 300, level: 127 },
+  "levim97871": { winstreak: 1, eliminations: 500, wins: 551, level: 141 },
+  "swift": { winstreak: 9000, eliminations: 250000, wins: 20000, level: 1491 },
+  "acegear": { winstreak: 15000, eliminations: 800000, wins: 20000, level: 1300 },
+  "slingshotbwai": { winstreak: 22491, eliminations: 500000, wins: 25000, level: 1200 }
+};
+
+// SHOW PROFILE
+function showPlayer(name) {
+  const p = players[name];
+  const result = document.getElementById("result");
+
+  result.innerHTML = `
+    <div class="card">
+      <button onclick="goBack()" style="margin-bottom:10px;">⬅ Back</button>
+      <h2>${name}</h2>
+      🔥 Winstreak: ${p.winstreak}<br>
+      💀 Eliminations: ${p.eliminations}<br>
+      🏆 Wins: ${p.wins}<br>
+      ⭐ Level: ${p.level}
+    </div>
+  `;
+}
+
+// BACK BUTTON
+function goBack() {
+  document.getElementById("result").innerHTML = "";
+}
+
+// SEARCH
+function searchPlayer() {
+  const input = document.getElementById("searchInput").value.toLowerCase();
+
+  if (players[input]) {
+    showPlayer(input);
+  } else {
+    document.getElementById("result").innerHTML = "Player not found ❌";
+  }
+}
+
+// LEADERBOARD
+function getTopPlayers(stat) {
+  return Object.entries(players)
+    .sort((a, b) => b[1][stat] - a[1][stat])
+    .slice(0, 5)
+    .map((p, i) => 
+      `<p style="cursor:pointer;" onclick="showPlayer('${p[0]}')">
+        #${i+1} ${p[0]} - ${p[1][stat]}
+      </p>`
+    )
+    .join("");
+}
+
+// LOAD
+function loadLeaderboards() {
+  document.getElementById("winstreakBoard").innerHTML = getTopPlayers("winstreak");
+  document.getElementById("elimBoard").innerHTML = getTopPlayers("eliminations");
+  document.getElementById("winsBoard").innerHTML = getTopPlayers("wins");
+  document.getElementById("levelBoard").innerHTML = getTopPlayers("level");
+}
+
+window.onload = loadLeaderboards;
+
+</script>
